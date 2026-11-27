@@ -1,89 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Documentation — LocalDrop</title>
-  <meta name="description" content="Complete LocalDrop engineering documentation: architecture diagrams, networking fundamentals, security threat model, packaging, testing, and troubleshooting.">
-  <link rel="icon" href="./assets/icon.ico" sizes="any">
-  <link rel="icon" href="./assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="./assets/css/swiss.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — LocalDrop</title>
+<meta name="description" content="Complete LocalDrop engineering documentation: architecture diagrams, networking fundamentals, security threat model, packaging, testing, and troubleshooting.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="./assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('localdrop-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="./assets/css/theme.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-link" href="./index.html">
-        <img class="brand-mark" src="./assets/icon.png" alt="LocalDrop icon">
-        <span>LocalDrop</span>
-        <span class="brand-version">0.4.0</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
-      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a href="./index.html">Download</a>
-        <a href="./linux.html">Linux</a>
-        <a class="active" href="./docs.html">Documentation</a>
-        <a href="./developer.html">Developer</a>
-        <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">Source</a>
-      </nav>
-      <a class="header-cta" href="./downloads/LocalDrop-Setup-0.4.0.exe" download>Download Windows Setup</a>
-    </div>
-  </header>
+<header class="wrap top" id="top">
+  <a class="brand" href="./index.html" aria-label="LocalDrop, home">
+    <img src="./assets/icon.png" alt="" width="34" height="34"><span>LocalDrop</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="./index.html#how">How it works</a>
+    <a href="./index.html#privacy">Privacy</a>
+    <a class="nav-active keep-mobile" href="./docs.html">Documentation</a>
+    <a class="keep-mobile" href="./developer.html">Developer</a>
+    <a href="./linux.html">Linux</a>
+    <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 2.5A5.5 5.5 0 0 0 8 13.5V2.5Z" fill="currentColor"/>
+      </svg>
+      <span id="themeToggleLabel">Light mode</span>
+    </button>
+    <a class="btn btn-primary btn-sm" href="./index.html#download">Download</a>
+  </nav>
+</header>
 
-  <main id="main" class="wrap">
-    <div class="docs-shell">
-      <aside class="docs-sidebar" aria-label="Documentation chapters">
-        <div class="folio" style="margin-bottom:14px;">
-          <span class="folio-num">DOCUMENTATION</span>
-          <span class="folio-label">16 Chapters</span>
-        </div>
-
-        <label for="docSearch" style="position:absolute;left:-9999px;">Search documentation</label>
-        <input class="docs-search" id="docSearch" type="search" placeholder="Filter chapters or topics...">
-
-        <div class="path-filters" role="group" aria-label="Filter by reading path">
-          <button class="path-btn active" type="button" data-group="All">All</button>
-          <button class="path-btn" type="button" data-group="Start Here">Start Here</button>
-          <button class="path-btn" type="button" data-group="Engineering Tour">Engineering</button>
-          <button class="path-btn" type="button" data-group="Learn Networking">Networking</button>
-          <button class="path-btn" type="button" data-group="Operations">Operations</button>
-        </div>
-
-        <ul class="doc-nav-list" id="docNavList"></ul>
-      </aside>
-
-      <section class="docs-main" aria-live="polite">
-        <div class="docs-topbar">
-          <span class="folio-num" id="docChapterMeta">00 / Start Here</span>
-          <a class="copy-btn" id="docSourceLink" href="https://github.com/itsthemaverick/LocalDrop/tree/main/docs" target="_blank" rel="noopener noreferrer">View Markdown on GitHub</a>
-        </div>
-
-        <article class="doc-article" id="docArticle">
-          <p>Loading LocalDrop documentation...</p>
-        </article>
-
-        <nav class="docs-pager" id="docPager" aria-label="Chapter navigation"></nav>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>LocalDrop 0.4.0 · GNU GPLv3 · Transfers stay on your local network</div>
-      <div class="footer-links">
-        <a href="./index.html">Download</a>
-        <a href="./linux.html">Linux (Coming Soon)</a>
-        <a href="./docs.html">Documentation</a>
-        <a href="./developer.html">Developer</a>
-        <a href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
-        <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">GitHub</a>
+<main id="main" class="wrap">
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation chapters">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+        <strong style="font-family:var(--display);font-size:1.1rem;">Documentation</strong>
+        <span style="font:700 .78rem/1 var(--mono);color:var(--red);">16 CHAPTERS</span>
       </div>
-    </div>
-  </footer>
 
-  <script src="./assets/js/mermaid.min.js"></script>
-  <script src="./assets/js/docs-data.js"></script>
-  <script src="./assets/js/site.js"></script>
+      <label for="docSearch" style="position:absolute;left:-9999px;">Search documentation</label>
+      <input class="docs-search" id="docSearch" type="search" placeholder="Filter chapters or topics...">
+
+      <div class="path-filters" role="group" aria-label="Filter by reading path">
+        <button class="path-btn active" type="button" data-group="All">All</button>
+        <button class="path-btn" type="button" data-group="Start Here">Start Here</button>
+        <button class="path-btn" type="button" data-group="Engineering Tour">Engineering</button>
+        <button class="path-btn" type="button" data-group="Learn Networking">Networking</button>
+        <button class="path-btn" type="button" data-group="Operations">Operations</button>
+      </div>
+
+      <ul class="doc-nav-list" id="docNavList"></ul>
+    </aside>
+
+    <section class="docs-main" aria-live="polite">
+      <div class="docs-topbar">
+        <span style="font:700 .82rem/1 var(--mono);color:var(--red);" id="docChapterMeta">00 / Start Here</span>
+        <a class="btn btn-quiet btn-sm" id="docSourceLink" href="https://github.com/itsthemaverick/LocalDrop/tree/main/docs" target="_blank" rel="noopener noreferrer">View Markdown on GitHub</a>
+      </div>
+
+      <article class="doc-article" id="docArticle">
+        <p>Loading LocalDrop documentation...</p>
+      </article>
+
+      <nav class="docs-pager" id="docPager" aria-label="Chapter navigation"></nav>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>LocalDrop 0.4.0 is free software under GNU GPLv3 · Built by <a href="./developer.html" style="color:var(--text);">Yashraj Bhogade (itsthemaverick)</a>.</div>
+    <nav aria-label="Footer">
+      <a href="./index.html">Download</a>
+      <a href="./linux.html">Linux (Coming Soon)</a>
+      <a href="./developer.html">Developer</a>
+      <a href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
+      <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">Source code</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="./assets/js/mermaid.min.js"></script>
+<script src="./assets/js/docs-data.js"></script>
+<script src="./assets/js/site.js"></script>
 </body>
 </html>

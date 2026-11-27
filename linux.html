@@ -1,121 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Linux Coming Soon — LocalDrop</title>
-  <meta name="description" content="LocalDrop Linux packages (.AppImage and .tar.gz) are coming soon. View source-run instructions and current Linux verification status.">
-  <link rel="icon" href="./assets/icon.ico" sizes="any">
-  <link rel="icon" href="./assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="./assets/css/swiss.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Coming Soon — LocalDrop</title>
+<meta name="description" content="LocalDrop Linux packages (.AppImage and .tar.gz) are coming soon. View source-run instructions and current verification status.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="./assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('localdrop-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="./assets/css/theme.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-link" href="./index.html">
-        <img class="brand-mark" src="./assets/icon.png" alt="LocalDrop icon">
-        <span>LocalDrop</span>
-        <span class="brand-version">0.4.0</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
-      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a href="./index.html">Download</a>
-        <a class="active" href="./linux.html">Linux</a>
-        <a href="./docs.html">Documentation</a>
-        <a href="./developer.html">Developer</a>
-        <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">Source</a>
-      </nav>
-      <a class="header-cta" href="./downloads/LocalDrop-Setup-0.4.0.exe" download>Download Windows Setup</a>
-    </div>
-  </header>
+<header class="wrap top" id="top">
+  <a class="brand" href="./index.html" aria-label="LocalDrop, home">
+    <img src="./assets/icon.png" alt="" width="34" height="34"><span>LocalDrop</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="./index.html#how">How it works</a>
+    <a href="./index.html#privacy">Privacy</a>
+    <a class="keep-mobile" href="./docs.html">Documentation</a>
+    <a class="keep-mobile" href="./developer.html">Developer</a>
+    <a class="nav-active" href="./linux.html">Linux</a>
+    <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 2.5A5.5 5.5 0 0 0 8 13.5V2.5Z" fill="currentColor"/>
+      </svg>
+      <span id="themeToggleLabel">Light mode</span>
+    </button>
+    <a class="btn btn-primary btn-sm" href="./index.html#download">Download</a>
+  </nav>
+</header>
 
-  <main id="main" class="wrap">
-    <section class="grid-12" aria-labelledby="linuxTitle">
-      <div class="span-8 cell cell-r">
-        <div class="folio">
-          <span class="folio-num">LINUX / COMING SOON</span>
-          <span class="folio-label">Packaged Releases Pending</span>
-        </div>
-        <h1 class="display-title" id="linuxTitle">Linux packages are coming soon.</h1>
-        <p class="lead">
-          Packaging targets for <code>.AppImage</code> and <code>.tar.gz</code> (with <code>install.sh</code>) are already written in <code>build.py</code> and GitHub Actions, but physical Linux runtime and installer verification has not yet been completed. Binary Linux downloads will be published here once tested on real Linux distributions.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">View Source Repository</a>
-          <a class="btn btn-secondary" href="./index.html">Windows Installer (Available)</a>
-          <a class="btn btn-ghost" href="./docs.html#packaging">Read Build &amp; Packaging Docs</a>
-        </div>
+<main id="main">
+  <section class="page-band">
+    <div class="wrap">
+      <span class="pill pill-red">Coming Soon · Packaged Releases Pending</span>
+      <h1 style="margin-top:18px;max-width:16ch;">Linux builds are coming soon.</h1>
+      <p class="lede">
+        Packaging targets for <code>.AppImage</code> and <code>.tar.gz</code> (with <code>install.sh</code>) are already implemented in <code>build.py</code> and GitHub Actions, but physical Linux testing has not yet been completed. Binary downloads will be published here once verified on real Linux distributions.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./index.html#download">Download Windows Release</a>
+        <a class="btn btn-quiet" href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">View Source Repository</a>
+        <a class="btn btn-quiet" href="./docs.html#packaging">Build &amp; Packaging Docs</a>
       </div>
+    </div>
+  </section>
 
-      <aside class="span-4 cell cell-muted" aria-label="Linux release status">
-        <div class="folio">
-          <span class="folio-num">RELEASE STATUS</span>
-          <span class="folio-label">Current Verification</span>
-        </div>
-        <ul class="spec-list">
-          <li><span class="spec-key">Target Formats</span><span class="spec-val">.AppImage · .tar.gz</span></li>
-          <li><span class="spec-key">Build Pipeline</span><span class="spec-val">Implemented in build.py</span></li>
-          <li><span class="spec-key">CI Matrix Target</span><span class="spec-val">ubuntu-22.04</span></li>
-          <li><span class="spec-key">Firewall Detection</span><span class="spec-val">ufw · firewalld</span></li>
-          <li><span class="spec-key">Config Directory</span><span class="spec-val">~/.config/LocalDrop</span></li>
-          <li><span class="spec-key">Physical Linux Test</span><span class="spec-val"><span class="status-tag status-tag-accent">Pending</span></span></li>
-        </ul>
-      </aside>
-    </section>
-
-    <section class="grid-12" aria-labelledby="statusTableTitle">
-      <div class="span-7 cell cell-r">
-        <div class="folio">
-          <span class="folio-num">01 / IMPLEMENTATION INVENTORY</span>
-          <span class="folio-label">Code vs. Verification</span>
-        </div>
-        <h2 class="section-title" id="statusTableTitle">What is built and what remains unverified.</h2>
+  <section class="page-band">
+    <div class="wrap grid-2">
+      <article class="card">
+        <h3>Implementation vs. Verification</h3>
+        <p>Every Linux mechanism currently in the LocalDrop repository and its honest verification status:</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Component</th>
-                <th>Implementation in Repository</th>
-                <th>Verification Status</th>
+                <th>Repository State</th>
+                <th>Verification</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>AppImage Packaging</strong></td>
+                <td><strong>AppImage</strong></td>
                 <td><code>package_linux()</code> stages <code>AppDir</code>, <code>AppRun</code>, desktop file, and runs <code>appimagetool</code>.</td>
-                <td>Configured; not yet executed on a physical Linux system.</td>
+                <td>Unverified on physical Linux.</td>
               </tr>
               <tr>
                 <td><strong>Tarball + <code>install.sh</code></strong></td>
-                <td>Installs user-locally to <code>~/.local/share/LocalDrop</code> and writes <code>localdrop.desktop</code> without root.</td>
-                <td>Configured; not yet tested on Ubuntu/Fedora.</td>
+                <td>Installs to <code>~/.local/share/LocalDrop</code> and creates <code>localdrop.desktop</code> without root.</td>
+                <td>Unverified on physical Linux.</td>
               </tr>
               <tr>
                 <td><strong>IP &amp; Firewall Probes</strong></td>
-                <td><code>netdiag.py</code> parses <code>ip -4 -o addr</code> and detects active <code>ufw</code> or <code>firewalld</code> rules.</td>
-                <td>Unit-tested via mocked state; live Linux run pending.</td>
+                <td><code>netdiag.py</code> parses <code>ip -4 -o addr</code> and detects <code>ufw</code> / <code>firewalld</code>.</td>
+                <td>Unit-tested via mocked output; live Linux run pending.</td>
               </tr>
               <tr>
-                <td><strong>GitHub Actions Runner</strong></td>
-                <td><code>.github/workflows/build.yml</code> targets <code>ubuntu-22.04</code> for glibc compatibility.</td>
-                <td>Configured; live CI artifact verification pending.</td>
+                <td><strong>GitHub Actions</strong></td>
+                <td><code>.github/workflows/build.yml</code> targets <code>ubuntu-22.04</code>.</td>
+                <td>Configured; CI artifact run pending.</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </article>
 
-      <div class="span-5 cell cell-muted">
-        <div class="folio">
-          <span class="folio-num">02 / DEVELOPER PREVIEW</span>
-          <span class="folio-label">Run From Source Today</span>
-        </div>
-        <h2 class="card-title">Running LocalDrop from Python source on Linux</h2>
-        <p>
-          Developers on Linux can run LocalDrop directly from source (requires Python 3, Qt5/XCB system libraries, and ports <code>5000–5019/tcp</code> open on active firewalls):
-        </p>
+      <article class="card">
+        <h3>Run From Source on Linux Today</h3>
+        <p>Developers on Linux can run LocalDrop directly from Python source (requires Python 3, Qt5/XCB runtime packages, and ports <code>5000–5019/tcp</code> open):</p>
         <div class="code-block">
           <div class="code-head">
             <span>bash</span>
@@ -126,10 +107,9 @@ cd LocalDrop
 pip install -r requirements.txt
 python3 main.py</code></pre>
         </div>
-
         <div class="code-block">
           <div class="code-head">
-            <span>firewall (ufw / firewalld)</span>
+            <span>ufw / firewalld</span>
             <button type="button" class="copy-code-btn" data-copy-text="sudo ufw allow 5000:5019/tcp">Copy</button>
           </div>
           <pre><code># Ubuntu / Debian (ufw)
@@ -138,24 +118,24 @@ sudo ufw allow 5000:5019/tcp
 # Fedora / RHEL (firewalld)
 sudo firewall-cmd --add-port=5000-5019/tcp</code></pre>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>LocalDrop 0.4.0 · GNU GPLv3 · Transfers stay on your local network</div>
-      <div class="footer-links">
-        <a href="./index.html">Download</a>
-        <a href="./linux.html">Linux (Coming Soon)</a>
-        <a href="./docs.html">Documentation</a>
-        <a href="./developer.html">Developer</a>
-        <a href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
-        <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+      </article>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <script src="./assets/js/site.js"></script>
+<footer>
+  <div class="wrap row">
+    <div>LocalDrop 0.4.0 is free software under GNU GPLv3 · Built by <a href="./developer.html" style="color:var(--text);">Yashraj Bhogade (itsthemaverick)</a>.</div>
+    <nav aria-label="Footer">
+      <a href="./index.html">Download</a>
+      <a href="./docs.html">Documentation</a>
+      <a href="./developer.html">Developer</a>
+      <a href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
+      <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">Source code</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="./assets/js/site.js"></script>
 </body>
 </html>

@@ -1,27 +1,43 @@
-/* LocalDrop Downloader — Navigation, Clipboard & Documentation Reader */
+/* LocalDrop Downloader — Theme Toggle, Clipboard & Documentation Reader */
 (function () {
-  // Mobile nav drawer
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".nav-links");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+  // 1. Dark / Light mode toggle
+  const themeBtn = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeToggleLabel");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme, persist) {
+    const isLight = theme === "light";
+    document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+    if (themeMeta) themeMeta.content = isLight ? "#f6f6f7" : "#101010";
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isLight));
+    if (themeLabel) themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+    if (persist) {
+      try {
+        localStorage.setItem("localdrop-theme", isLight ? "light" : "dark");
+      } catch (_) {}
+    }
+    if (window.rethemeLocalDropMermaid) {
+      window.rethemeLocalDropMermaid();
+    }
+  }
+
+  const initialTheme = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(initialTheme, false);
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(cur === "light" ? "dark" : "light", true);
     });
   }
 
-  // Copy helper
+  // 2. Copy helper
   function bindCopy(btn, getText) {
     btn.addEventListener("click", async () => {
       const text = getText();
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(() => {
-          btn.textContent = orig;
-        }, 1600);
       } catch (_) {
         const area = document.createElement("textarea");
         area.value = text;
@@ -29,12 +45,10 @@
         area.select();
         document.execCommand("copy");
         area.remove();
-        const orig = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(() => {
-          btn.textContent = orig;
-        }, 1600);
       }
+      const orig = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = orig; }, 1600);
     });
   }
 
@@ -49,7 +63,7 @@
     bindCopy(btn, () => btn.getAttribute("data-copy-text") || "");
   });
 
-  // Documentation Reader (runs only on docs.html)
+  // 3. Documentation Reader (runs only on docs.html)
   const docs = window.LOCALDROP_DOCS;
   const articleEl = document.getElementById("docArticle");
   const navListEl = document.getElementById("docNavList");
@@ -64,34 +78,64 @@
   let activeGroup = "All";
   let query = "";
   let activeId = "";
-  let mermaidReady = false;
+
+  function configureMermaid() {
+    if (!window.mermaid) return false;
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      themeVariables: isLight
+        ? {
+            fontFamily: '"Figtree", "Segoe UI", system-ui, sans-serif',
+            primaryColor: "#ffffff",
+            primaryBorderColor: "#52525b",
+            primaryTextColor: "#141416",
+            lineColor: "#52525b",
+            secondaryColor: "#efeff2",
+            tertiaryColor: "#ffffff",
+            edgeLabelBackground: "#ffffff",
+          }
+        : {
+            fontFamily: '"Figtree", "Segoe UI", system-ui, sans-serif',
+            primaryColor: "#1b1b1b",
+            primaryBorderColor: "#aaaaaa",
+            primaryTextColor: "#f5f5f5",
+            lineColor: "#aaaaaa",
+            secondaryColor: "#151515",
+            tertiaryColor: "#1b1b1b",
+            edgeLabelBackground: "#151515",
+          },
+    });
+    return true;
+  }
 
   window.initLocalDropMermaid = async function () {
-    if (!window.mermaid) return;
-    if (!mermaidReady) {
-      window.mermaid.initialize({
-        startOnLoad: false,
-        theme: "base",
-        themeVariables: {
-          fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
-          primaryColor: "#F7F7F8",
-          primaryBorderColor: "#111111",
-          primaryTextColor: "#111111",
-          lineColor: "#111111",
-          secondaryColor: "#FFFFFF",
-          tertiaryColor: "#F7F7F8",
-        },
-      });
-      mermaidReady = true;
-    }
+    if (!configureMermaid()) return;
     const nodes = articleEl.querySelectorAll(".mermaid:not([data-processed])");
     if (nodes.length) {
+      nodes.forEach((n) => {
+        if (!n.dataset.mermaidSrc) n.dataset.mermaidSrc = n.textContent || "";
+      });
       try {
         await window.mermaid.run({ nodes: Array.from(nodes) });
       } catch (err) {
         console.error("Mermaid render error:", err);
       }
     }
+  };
+
+  window.rethemeLocalDropMermaid = async function () {
+    if (!configureMermaid()) return;
+    const nodes = articleEl.querySelectorAll(".mermaid");
+    if (!nodes.length) return;
+    nodes.forEach((n) => {
+      if (n.dataset.mermaidSrc) {
+        n.removeAttribute("data-processed");
+        n.textContent = n.dataset.mermaidSrc;
+      }
+    });
+    await window.initLocalDropMermaid();
   };
 
   function filteredDocs() {
@@ -114,7 +158,7 @@
     if (!items.length) {
       const li = document.createElement("li");
       li.className = "doc-nav-item";
-      li.innerHTML = '<div style="padding:12px 8px;font-size:13px;color:#6e6e77;">No matching documents.</div>';
+      li.innerHTML = '<div style="padding:10px;font-size:.9rem;color:var(--dim);">No matching chapters.</div>';
       navListEl.appendChild(li);
       return;
     }
@@ -136,21 +180,15 @@
     activeId = doc.id;
 
     articleEl.innerHTML = doc.html;
-    if (chapterMeta) {
-      chapterMeta.textContent = `${doc.num} / ${doc.group} · ${doc.source}`;
-    }
-    if (sourceLink) {
-      sourceLink.href = `https://github.com/itsthemaverick/LocalDrop/blob/main/${doc.source}`;
-    }
+    if (chapterMeta) chapterMeta.textContent = `${doc.num} / ${doc.group} · ${doc.source}`;
+    if (sourceLink) sourceLink.href = `https://github.com/itsthemaverick/LocalDrop/blob/main/${doc.source}`;
 
-    // Bind code copy buttons inside rendered doc
     articleEl.querySelectorAll(".code-block").forEach((block) => {
       const btn = block.querySelector(".copy-code-btn");
       const code = block.querySelector("pre code");
       if (btn && code) bindCopy(btn, () => code.textContent);
     });
 
-    // Previous / Next pager
     if (pagerEl) {
       const realIdx = docs.findIndex((d) => d.id === doc.id);
       const prev = realIdx > 0 ? docs[realIdx - 1] : null;
@@ -189,7 +227,6 @@
     } else if (!activeId) {
       renderDoc(docs[0].id);
     } else {
-      // Allow in-document heading anchors when hash matches a heading id
       const target = raw ? document.getElementById(raw) : null;
       if (target) target.scrollIntoView();
     }

@@ -1,251 +1,409 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LocalDrop — Local-Network File Transfer for Windows &amp; Phone</title>
-  <meta name="description" content="Download LocalDrop 0.4.0 for Windows. Two-way phone-to-PC file transfer over local Wi-Fi or mobile hotspot with no internet connection or cloud relay.">
-  <link rel="icon" href="./assets/icon.ico" sizes="any">
-  <link rel="icon" href="./assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="./assets/css/swiss.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalDrop: send files between your phone and PC without the internet</title>
+<meta name="description" content="LocalDrop moves files between your phone and your PC over your own Wi-Fi or hotspot. Scan a QR code, pick your files, done. Free and open source by Yashraj Bhogade (itsthemaverick).">
+<meta name="theme-color" content="#101010">
+<meta property="og:title" content="LocalDrop">
+<meta property="og:description" content="Send files between your phone and PC without the internet. Free and open source.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('localdrop-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="./assets/css/theme.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-link" href="./index.html">
-        <img class="brand-mark" src="./assets/icon.png" alt="LocalDrop icon">
-        <span>LocalDrop</span>
-        <span class="brand-version">0.4.0</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
-      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a class="active" href="./index.html">Download</a>
-        <a href="./linux.html">Linux</a>
-        <a href="./docs.html">Documentation</a>
-        <a href="./developer.html">Developer</a>
-        <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">Source</a>
-      </nav>
-      <a class="header-cta" href="./downloads/LocalDrop-Setup-0.4.0.exe" download>Download Windows Setup</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 5.6"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.6 10.6 4.5v7H3zM11.6 4.35 21 3v8.5h-9.4zM3 12.5h7.6v7L3 18.4zM11.6 12.5H21V21l-9.4-1.35z"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+</svg>
+
+<header class="wrap top" id="top">
+  <a class="brand" href="./index.html" aria-label="LocalDrop, home">
+    <img src="./assets/icon.png" alt="" width="34" height="34"><span>LocalDrop</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a class="keep-mobile" href="./docs.html">Documentation</a>
+    <a class="keep-mobile" href="./developer.html">Developer</a>
+    <a href="./linux.html">Linux</a>
+    <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-branch"/></svg>GitHub</a>
+    <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 2.5A5.5 5.5 0 0 0 8 13.5V2.5Z" fill="currentColor"/>
+      </svg>
+      <span id="themeToggleLabel">Light mode</span>
+    </button>
+    <a class="btn btn-primary btn-sm" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Send files between your phone and PC without the internet.</h1>
+      <p class="lede">Start LocalDrop, scan the QR code and pick your files. They travel over your own Wi-Fi or hotspot and nowhere else. Your phone only needs a browser.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" id="heroCta" href="#download">
+          <svg class="ico"><use href="#i-download"/></svg><span id="heroCtaText">Download for Windows</span>
+        </a>
+        <a class="btn btn-quiet" href="./docs.html">Read Documentation</a>
+      </div>
+      <p class="mobile-note">LocalDrop runs on your computer. Open this page on your PC to download it. Your phone doesn’t need to install anything.</p>
+
+      <ul class="facts">
+        <li>Version <span>0.4.0</span></li>
+        <li>Windows 10 &amp; 11 · <a href="./linux.html" style="text-underline-offset:3px;">Linux coming soon</a></li>
+        <li>By <a href="./developer.html" style="text-underline-offset:3px;">Yashraj Bhogade</a></li>
+      </ul>
     </div>
-  </header>
 
-  <main id="main" class="wrap">
-    <!-- Hero Grid -->
-    <section class="grid-12" aria-labelledby="heroTitle">
-      <div class="span-8 cell cell-r">
-        <div class="folio">
-          <span class="folio-num">00 / DISTRIBUTION</span>
-          <span class="folio-label">Windows x64 Release</span>
-        </div>
-        <h1 class="display-title" id="heroTitle">Local file transfer between phone and PC.</h1>
-        <p class="lead">
-          Send files from your phone to your computer and share documents back over local Wi-Fi or a mobile hotspot. No internet connection, no cloud account, and no mobile app required.
-        </p>
+    <div class="stage" id="stage">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="pulse" id="pulse"></i></div>
 
-        <div class="btn-row">
-          <a class="btn btn-primary" href="./downloads/LocalDrop-Setup-0.4.0.exe" download>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M8 2v8m0 0l-3.5-3.5M8 10l3.5-3.5M2.5 13.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
-            </svg>
-            <span>Download Windows Installer</span>
-            <span class="btn-meta">35.4 MB · .EXE</span>
-          </a>
-          <a class="btn btn-secondary" href="./downloads/LocalDrop-0.4.0-windows-portable.zip" download>
-            <span>Download Portable Archive</span>
-            <span class="btn-meta">49.0 MB · .ZIP</span>
-          </a>
-          <a class="btn btn-ghost" href="./linux.html">
-            <span>Linux Builds</span>
-            <span class="btn-meta">Coming Soon</span>
-          </a>
-        </div>
+      <figure class="pc">
+        <img src="./assets/pc-app.webp" width="1182" height="852" alt="The LocalDrop desktop window with a QR code to scan, the folder where files are saved, and a list of files ready to send.">
+        <span class="recv-note" id="note"><svg class="ico"><use href="#i-check"/></svg>Received: pfp.jpg</span>
+      </figure>
 
-        <div class="hash-box">
-          <div>
-            <span class="hash-label">SHA-256 · LocalDrop-Setup-0.4.0.exe</span>
-            <span class="hash-value" id="setupHash">8f1201d95cae7c5b6b838e55159f26d39154c4ae40c6f538bd20d287f0e3b855</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="copy-btn" type="button" data-copy-target="setupHash">Copy SHA-256</button>
-            <a class="copy-btn" href="./downloads/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
-          </div>
-        </div>
-      </div>
+      <figure class="phone bezel" id="phone">
+        <img src="./assets/phone-send.webp" width="600" height="1292" alt="The LocalDrop upload page in a phone browser with a Send to PC button. The phone shows no internet connection.">
+      </figure>
 
-      <aside class="span-4 cell cell-muted" aria-label="Release specifications">
-        <div class="folio">
-          <span class="folio-num">SPECIFICATIONS</span>
-          <span class="folio-label">Verified Build</span>
-        </div>
-        <ul class="spec-list">
-          <li><span class="spec-key">Version</span><span class="spec-val">0.4.0</span></li>
-          <li><span class="spec-key">Windows Platform</span><span class="spec-val">Windows 10 / 11 x64</span></li>
-          <li><span class="spec-key">Linux Platform</span><span class="spec-val"><a href="./linux.html" style="color:var(--accent);text-decoration:underline;">Coming Soon</a></span></li>
-          <li><span class="spec-key">Desktop Stack</span><span class="spec-val">Python · PyQt5 · Flask</span></li>
-          <li><span class="spec-key">Transport</span><span class="spec-val">HTTP / TCP 5000–5019</span></li>
-          <li><span class="spec-key">Automated Tests</span><span class="spec-val">20 / 20 Passing</span></li>
-          <li><span class="spec-key">License</span><span class="spec-val">GNU GPLv3</span></li>
-          <li><span class="spec-key">Developer</span><span class="spec-val"><a href="./developer.html" style="text-decoration:underline;">Yashraj Bhogade</a></span></li>
-        </ul>
-      </aside>
-    </section>
-
-    <!-- Band 01: Interface & Visual Proof -->
-    <section class="grid-12" aria-labelledby="visualsTitle">
-      <div class="span-12 cell">
-        <div class="folio">
-          <span class="folio-num">01 / INTERFACE</span>
-          <span class="folio-label">Real Captures · v0.4.0</span>
-        </div>
-        <h2 class="section-title" id="visualsTitle">Desktop control surface and mobile browser client.</h2>
-        <p class="lead">
-          The PC runs a PyQt5 window paired with an embedded Werkzeug HTTP server. Scanning the QR code opens a mobile-responsive HTML/CSS/JS interface on your phone with zero mobile installation.
-        </p>
-      </div>
-
-      <div class="span-7 cell cell-r">
-        <div class="media-frame">
-          <img src="./assets/screenshots/desktop-main-window.png" alt="LocalDrop desktop application window showing storage destination, Send to Phone file list, Received Files panel, QR code, and github.com/itsthemaverick footer">
-          <div class="media-caption">
-            <strong>Desktop Application (Windows)</strong>
-            <span class="num">Storage, Send to Phone, QR Pairing, Received Feed</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="span-5 cell cell-muted">
-        <div class="media-frame">
-          <img src="./assets/demos/localdrop-workflow.gif" alt="Animated demonstration of LocalDrop workflow across desktop QR screen, mobile file picker, upload progress, and desktop received list">
-          <div class="media-caption">
-            <strong>End-to-End Transfer Sequence</strong>
-            <span class="num">Phone ↔ PC</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="span-12 cell">
-        <div class="mobile-trio">
-          <div class="media-frame">
-            <img src="./assets/screenshots/mobile-homepage.jpg" alt="LocalDrop mobile landing page running on Android Chrome with No internet connection banner">
-            <div class="media-caption">
-              <strong>01. Android Hotspot Client</strong>
-              <span>No internet</span>
-            </div>
-          </div>
-          <div class="media-frame">
-            <img src="./assets/screenshots/mobile-upload-success.png" alt="LocalDrop mobile upload completed screen showing two received file confirmation notices">
-            <div class="media-caption">
-              <strong>02. Upload Confirmation</strong>
-              <span>XHR Progress</span>
-            </div>
-          </div>
-          <div class="media-frame">
-            <img src="./assets/screenshots/mobile-receive-tab.jpg" alt="LocalDrop mobile Receive from PC tab listing pfp.jpg available to download">
-            <div class="media-caption">
-              <strong>03. Receive from PC Tab</strong>
-              <span>3.5s Live Sync</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 02: Workflow & Technical Honest Boundaries -->
-    <section class="grid-12" aria-labelledby="workflowTitle">
-      <div class="span-4 cell cell-r">
-        <div class="folio">
-          <span class="folio-num">02 / WORKFLOW</span>
-          <span class="folio-label">Three Steps</span>
-        </div>
-        <h2 class="card-title" id="workflowTitle">Start, scan, and transfer directly.</h2>
-        <ol style="padding-left:18px;margin:16px 0 0;">
-          <li><strong>Launch LocalDrop on Windows</strong> — Files save to <code>Desktop/LocalDrop</code> by default or any folder chosen via <strong>Browse folder</strong>.</li>
-          <li><strong>Join the same Wi-Fi or hotspot</strong> — Scan the QR code with your phone camera to open the browser page.</li>
-          <li><strong>Send or receive files</strong> — Pick files in <strong>Send to PC</strong>, or drop files into <strong>Send to Phone</strong> on desktop and tap <strong>Download</strong>.</li>
-        </ol>
-      </div>
-
-      <div class="span-4 cell cell-r">
-        <div class="folio">
-          <span class="folio-num">03 / WINDOWS NOTES</span>
-          <span class="folio-label">Installer &amp; Firewall</span>
-        </div>
-        <h2 class="card-title">SmartScreen and Public hotspot rules.</h2>
-        <p>
-          <strong>Unsigned binary notice:</strong> <code>LocalDrop-Setup-0.4.0.exe</code> and <code>LocalDrop.exe</code> are unsigned. Windows SmartScreen may show <em>Windows protected your PC</em>; verify the SHA-256 hash above, then select <strong>More info → Run anyway</strong>.
-        </p>
-        <p>
-          <strong>Hotspot firewall rule:</strong> During setup, keep <em>Also allow on Public networks</em> checked so phone hotspots (often marked Public by Windows) can reach ports <code>5000–5019</code>. End-to-end installer wizard testing is tracked in <a href="./docs.html#open-items" style="color:var(--accent);text-decoration:underline;">Open Items</a>.
-        </p>
-      </div>
-
-      <div class="span-4 cell cell-muted">
-        <div class="folio">
-          <span class="folio-num">04 / SECURITY BOUNDARY</span>
-          <span class="folio-label">Threat Model</span>
-        </div>
-        <h2 class="card-title">Designed for trusted local networks.</h2>
-        <p>
-          LocalDrop enforces private/local-subnet IP checks (<code>is_local_client</code>), a fresh 160-bit token per launch, optional per-IP <strong>Allow / Block</strong> prompts, filename sanitisation, 24 blocked executable extensions, and atomic <code>.part</code> + <code>os.replace</code> writes.
-        </p>
-        <p>
-          <strong>Plain HTTP trade-off:</strong> Traffic is not encrypted with TLS/HTTPS. Use LocalDrop only on your own hotspot or trusted private Wi-Fi. Read the <a href="./docs.html#security" style="color:var(--accent);text-decoration:underline;">Security &amp; Threat Model</a>.
-        </p>
-      </div>
-    </section>
-
-    <!-- Band 03: Documentation & Developer -->
-    <section class="grid-12" aria-labelledby="exploreTitle">
-      <div class="span-6 cell cell-r">
-        <div class="folio">
-          <span class="folio-num">05 / DOCUMENTATION</span>
-          <span class="folio-label">16 Chapters Integrated</span>
-        </div>
-        <h2 class="section-title" id="exploreTitle">Complete engineering documentation on the web.</h2>
-        <p>
-          Browse the full architecture diagrams, networking fundamentals (RFCs and IEEE 802.11), design decisions, threat model, PyInstaller/Inno Setup build guide, troubleshooting runbook, and reproducible loopback benchmarks.
-        </p>
-        <div class="btn-row" style="margin-top:20px;margin-bottom:0;">
-          <a class="btn btn-primary" href="./docs.html">Open Documentation Portal</a>
-          <a class="btn btn-secondary" href="./docs.html#recruiter">Recruiter Summary (2 Min)</a>
-          <a class="btn btn-ghost" href="./docs.html#networking">Networking Guide</a>
-        </div>
-      </div>
-
-      <div class="span-6 cell cell-muted">
-        <div class="folio">
-          <span class="folio-num">06 / DEVELOPER</span>
-          <span class="folio-label">Author Attribution</span>
-        </div>
-        <h2 class="section-title">Built by Yashraj Bhogade (itsthemaverick).</h2>
-        <p>
-          AI &amp; Machine Learning Engineer and B.Tech researcher at Dr. D. Y. Patil Institute of Information Technology, Pune. Developing since 2018 across neural systems in C, AI red teaming, agentic workflows, and local-network tooling.
-        </p>
-        <div class="btn-row" style="margin-top:20px;margin-bottom:0;">
-          <a class="btn btn-secondary" href="./developer.html">Developer Page</a>
-          <a class="btn btn-ghost" href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
-          <a class="btn btn-ghost" href="https://github.com/itsthemaverick" target="_blank" rel="noopener noreferrer">github.com/itsthemaverick</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>LocalDrop 0.4.0 · GNU GPLv3 · Transfers stay on your local network</div>
-      <div class="footer-links">
-        <a href="./index.html">Download</a>
-        <a href="./linux.html">Linux (Coming Soon)</a>
-        <a href="./docs.html">Documentation</a>
-        <a href="./developer.html">Developer</a>
-        <a href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
-        <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <svg class="trail" id="trail" aria-hidden="true"></svg>
+      <div class="chip" id="chip" aria-hidden="true">
+        <svg class="ico"><use href="#i-file"/></svg>
+        <span>pfp.jpg<small>700.9 KB</small></span>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script src="./assets/js/site.js"></script>
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>From “where’s that cable?” to done in three steps.</h2>
+    </div>
+
+    <div class="how-grid">
+      <ol class="steps" id="steps">
+        <li class="on">
+          <button class="step" type="button" aria-expanded="true" aria-controls="sb1"><span class="num">1</span><span class="t">Open LocalDrop on your PC</span></button>
+          <div class="step-body" id="sb1"><div><p>Choose the folder where received files should land. LocalDrop starts its own private server, so there is nothing to set up or sign in to.</p></div></div>
+        </li>
+        <li>
+          <button class="step" type="button" aria-expanded="false" aria-controls="sb2"><span class="num">2</span><span class="t">Scan the QR code</span></button>
+          <div class="step-body" id="sb2"><div><p>Put your phone on the same Wi-Fi or hotspot as the PC and point the camera at the code. The upload page opens right in the browser. No app to install.</p></div></div>
+        </li>
+        <li>
+          <button class="step" type="button" aria-expanded="false" aria-controls="sb3"><span class="num">3</span><span class="t">Choose files and send</span></button>
+          <div class="step-body" id="sb3"><div><p>Pick photos, videos or documents and tap Send to PC. Switch to Receive from PC to download anything you added on the computer.</p></div></div>
+        </li>
+      </ol>
+
+      <div class="viewer" id="viewer">
+        <figure class="shot panel on"><img src="./assets/pc-setup.webp" width="620" height="704" alt="The LocalDrop window showing the storage folder, a file ready to send to the phone, and the received files list."></figure>
+        <figure class="shot panel" aria-hidden="true"><img src="./assets/pc-qr.webp" width="522" height="704" alt="The Connect your device panel with a QR code, the upload page address, and buttons to copy the URL, refresh the address and test the connection." loading="lazy"></figure>
+        <figure class="shot" aria-hidden="true"><div class="bezel"><img src="./assets/phone-send.webp" width="600" height="1292" alt="The LocalDrop upload page on a phone with a drop zone, a Choose files button and a Send to PC button." loading="lazy"></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOTH DIRECTIONS ================= -->
+<section>
+  <div class="wrap dir">
+    <div class="head" style="margin:0">
+      <h2>Send to your PC. Pull from your PC.</h2>
+      <p>The same page works both ways. Drop files from your phone into your PC’s folder, or add files on the computer and download them on your phone. No email to yourself, no chat app in the middle.</p>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="bezel"><img src="./assets/phone-send.webp" width="600" height="1292" alt="Send to PC tab on the phone." loading="lazy"></div>
+        <figcaption><strong>Send to PC</strong>Files go straight into the folder you picked on your computer.</figcaption>
+      </figure>
+      <figure>
+        <div class="bezel"><img src="./assets/phone-receive.webp" width="600" height="1293" alt="Receive from PC tab on the phone listing pfp.jpg, 700.9 KB, with a Download button." loading="lazy"></div>
+        <figcaption><strong>Receive from PC</strong>Anything you add in the desktop app shows up here, ready to download.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section id="privacy">
+  <div class="wrap privacy">
+    <svg class="diagram" viewBox="0 0 520 420" role="img" aria-label="A phone and a PC connected directly over Wi-Fi. The cloud above them is crossed out because files never go through the internet.">
+      <path d="M205 96c-24 0-38-14-38-32 0-17 14-31 32-31 3-18 19-30 38-30 18 0 33 11 37 27 18 1 31 14 31 31 0 16-13 35-34 35z" fill="none" stroke="var(--svg-cloud)" stroke-width="2.5" stroke-linejoin="round" transform="translate(-6 8)"/>
+      <path d="M176 112 330 24" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+      <text x="260" y="136" text-anchor="middle">The internet</text>
+      <path d="M98 238C100 190 150 150 196 118" fill="none" stroke="var(--svg-dash)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+      <path d="M404 250C400 196 350 156 324 118" fill="none" stroke="var(--svg-dash)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+      <rect x="62" y="248" width="72" height="124" rx="14" fill="var(--surface)" stroke="var(--svg-device-stroke)" stroke-width="2.5"/>
+      <rect x="72" y="262" width="52" height="82" rx="6" fill="var(--inset)" stroke="var(--line)"/>
+      <circle cx="98" cy="358" r="4" fill="var(--svg-cloud)"/>
+      <rect x="318" y="262" width="150" height="96" rx="10" fill="var(--surface)" stroke="var(--svg-device-stroke)" stroke-width="2.5"/>
+      <rect x="328" y="272" width="130" height="76" rx="5" fill="var(--inset)" stroke="var(--line)"/>
+      <path d="M393 358v20M362 380h62" stroke="var(--svg-device-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M138 310H314" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+      <g fill="none" stroke="#e63946" stroke-width="3" stroke-linecap="round">
+        <path d="M205 286c14-12 34-12 48 0"/>
+        <path d="M194 272c20-18 52-18 72 0" opacity=".6"/>
+      </g>
+      <circle cx="229" cy="297" r="3.5" fill="#e63946"/>
+      <text x="226" y="340" text-anchor="middle">Your Wi-Fi or hotspot</text>
+    </svg>
+
+    <div>
+      <div class="head" style="margin-bottom:28px"><h2>Your files stay on your network.</h2></div>
+      <dl class="facts-list">
+        <div><dt>No cloud and no account</dt><dd>Files go straight from one device to the other. Nothing is uploaded to a server and there is nothing to sign up for.</dd></div>
+        <div><dt>A new key every time you start it</dt><dd>The QR code carries a random 160-bit token. Restart LocalDrop and old links stop working.</dd></div>
+        <div><dt>You approve new devices</dt><dd>Turn on the prompt and LocalDrop asks before it accepts files from a phone it hasn’t seen.</dd></div>
+        <div><dt>Safer by default</dt><dd>Only devices on your local network can connect. Program and script files such as <code>.exe</code> and <code>.bat</code> are refused.</dd></div>
+      </dl>
+      <p class="honest"><strong>One honest limit:</strong> LocalDrop uses plain HTTP, so use it on your own Wi-Fi or hotspot, not on public networks. <a href="./docs.html#security" style="color:var(--red);">Read the threat model</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section id="download">
+  <div class="wrap">
+    <div class="head">
+      <h2>Get LocalDrop</h2>
+      <p>Free, open source and ready to run. The Windows installer sets up shortcuts and the firewall rule for you.</p>
+    </div>
+
+    <p class="release-line">
+      <span>Latest version <strong>0.4.0</strong></span>
+      <a href="./downloads/SHA256SUMS.txt" download>SHA-256 Checksums</a>
+      <a href="./docs.html">Full Documentation (16 Chapters)</a>
+      <a href="./developer.html">About the Developer</a>
+    </p>
+
+    <div class="dl">
+      <article class="card dl-main" id="cardWin">
+        <div class="copy">
+          <h3><svg class="ico"><use href="#i-windows"/></svg>Windows installer</h3>
+          <p>For Windows 10 and 11, 64-bit. Adds a Start menu entry, an optional desktop shortcut, Public/Private hotspot firewall rules, and an uninstaller.</p>
+          <p class="file">LocalDrop-Setup-0.4.0.exe (35.4 MB)</p>
+          <div class="hash-strip">
+            <code id="setupSha">8f1201d95cae7c5b6b838e55159f26d39154c4ae40c6f538bd20d287f0e3b855</code>
+            <button class="copy-code-btn" type="button" data-copy-target="setupSha">Copy SHA-256</button>
+          </div>
+          <a class="btn btn-primary" href="./downloads/LocalDrop-Setup-0.4.0.exe" download><svg class="ico"><use href="#i-download"/></svg>Download installer</a>
+        </div>
+        <img class="peek" src="./assets/pc-app.webp" alt="" width="1182" height="852" loading="lazy">
+      </article>
+
+      <article class="card" id="cardZip">
+        <h3><svg class="ico"><use href="#i-box"/></svg>Portable for Windows</h3>
+        <p>No install. Unzip anywhere and run <code>LocalDrop.exe</code>.</p>
+        <p class="file">LocalDrop-0.4.0-windows-portable.zip (49.0 MB)</p>
+        <a class="btn btn-quiet" href="./downloads/LocalDrop-0.4.0-windows-portable.zip" download><svg class="ico"><use href="#i-download"/></svg>Download zip</a>
+      </article>
+
+      <article class="card" id="cardLinux">
+        <h3><svg class="ico"><use href="#i-linux"/></svg>Linux — Coming Soon</h3>
+        <p>Packaging for <code>.AppImage</code> and <code>.tar.gz</code> is in the build pipeline and awaits physical Linux testing. View status and run-from-source steps.</p>
+        <p class="file">Coming soon · Source build available</p>
+        <a class="btn btn-quiet" href="./linux.html">View Linux Status</a>
+      </article>
+    </div>
+
+    <div class="faq">
+      <h3>If something goes wrong</h3>
+
+      <details>
+        <summary>Windows says “Windows protected your PC”</summary>
+        <div class="a">LocalDrop is open source and not code-signed yet, so SmartScreen warns about it. Click <strong>More info</strong>, then <strong>Run anyway</strong>. Compare the file’s SHA-256 hash with <a href="./downloads/SHA256SUMS.txt" download style="color:var(--red);">SHA256SUMS.txt</a> first.</div>
+      </details>
+
+      <details>
+        <summary>My phone can’t open the page</summary>
+        <div class="a">
+          <ul>
+            <li>Check that the phone and the PC are on the same Wi-Fi or hotspot.</li>
+            <li>Turn off any VPN on both devices.</li>
+            <li>On Windows, set the network to <strong>Private</strong> or allow LocalDrop through the firewall. On Linux, open ports <code>5000</code> to <code>5019</code>.</li>
+            <li>Guest and public Wi-Fi often stop devices from talking to each other. Try your phone’s hotspot instead.</li>
+            <li>Press <strong>Test connection</strong> in the app or read the <a href="./docs.html#troubleshooting" style="color:var(--red);">Troubleshooting Guide</a>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Does it really work with no internet?</summary>
+        <div class="a">Yes. A hotspot without mobile data, or a router with no internet line, is enough. If your phone keeps jumping to mobile data because the Wi-Fi has no internet, turn off its automatic network switching.</div>
+      </details>
+
+      <details>
+        <summary>How do I check my download?</summary>
+        <div class="a">On Windows run <code>certutil -hashfile LocalDrop-Setup-0.4.0.exe SHA256</code> and compare with <a href="./downloads/SHA256SUMS.txt" download style="color:var(--red);">SHA256SUMS.txt</a>.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOCUMENTATION & DEVELOPER ================= -->
+<section style="padding-top:0;">
+  <div class="wrap grid-2">
+    <article class="card">
+      <span class="pill">16 Chapters · Mermaid Diagrams</span>
+      <h3 style="margin-top:14px;">Engineering Documentation</h3>
+      <p>Read the complete architecture diagrams, networking fundamentals (RFCs &amp; IEEE 802.11), security threat model, PyInstaller &amp; Inno Setup build guide, and loopback benchmark results directly on the web.</p>
+      <div class="cta-row" style="margin-top:20px;">
+        <a class="btn btn-primary btn-sm" href="./docs.html">Open Documentation</a>
+        <a class="btn btn-quiet btn-sm" href="./docs.html#recruiter">Recruiter Summary</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="pill pill-red">itsthemaverick</span>
+      <h3 style="margin-top:14px;">Built by Yashraj Bhogade</h3>
+      <p>AI &amp; Machine Learning Engineer and B.Tech researcher at DYPIT, Pune. Explore LocalDrop’s origin story, neural networks from scratch in C, AI red teaming research, and more at <strong>maverick.is-cool.dev</strong>.</p>
+      <div class="cta-row" style="margin-top:20px;">
+        <a class="btn btn-quiet btn-sm" href="./developer.html">Developer Page</a>
+        <a class="btn btn-quiet btn-sm" href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>LocalDrop 0.4.0 is free software under GNU GPLv3 · Built by <a href="./developer.html" style="color:var(--text);">Yashraj Bhogade (itsthemaverick)</a>.</div>
+    <nav aria-label="Footer">
+      <a href="./docs.html">Documentation</a>
+      <a href="./linux.html">Linux (Coming Soon)</a>
+      <a href="./developer.html">Developer</a>
+      <a href="https://maverick.is-cool.dev" target="_blank" rel="noopener noreferrer">maverick.is-cool.dev</a>
+      <a href="https://github.com/itsthemaverick/LocalDrop" target="_blank" rel="noopener noreferrer">Source code</a>
+      <a href="https://github.com/itsthemaverick/LocalDrop/issues" target="_blank" rel="noopener noreferrer">Report a problem</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="./assets/js/site.js"></script>
+<script>
+/* How it works: pick a step, see its screen */
+(function(){
+  const items = [...document.querySelectorAll("#steps li")];
+  const shots = [...document.querySelectorAll("#viewer .shot")];
+  function show(i){
+    items.forEach((li, j) => {
+      const on = i === j;
+      li.classList.toggle("on", on);
+      li.querySelector(".step").setAttribute("aria-expanded", on);
+    });
+    shots.forEach((s, j) => { s.classList.toggle("on", j === i); s.setAttribute("aria-hidden", j !== i); });
+  }
+  items.forEach((li, i) => li.querySelector(".step").addEventListener("click", () => show(i)));
+})();
+
+/* Mobile note toggle */
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  document.body.classList.add("is-mobile");
+  document.getElementById("heroCtaText").textContent = "Get LocalDrop for your PC";
+}
+
+/* Hero: a file leaves the phone and lands on the PC */
+(function(){
+  const stage = document.getElementById("stage"),
+        phone = document.getElementById("phone"),
+        note  = document.getElementById("note"),
+        chip  = document.getElementById("chip"),
+        trail = document.getElementById("trail"),
+        pulse = document.getElementById("pulse");
+  if (!stage || !phone || !note || !chip || !trail || !pulse) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { note.classList.add("show", "static"); return; }
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let inView = true;
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: .25 }).observe(stage);
+  const idle = async () => { while (!inView || document.hidden) await wait(250); };
+
+  const bez = (t, a, c, b) => { const u = 1 - t; return { x: u*u*a.x + 2*u*t*c.x + t*t*b.x, y: u*u*a.y + 2*u*t*c.y + t*t*b.y }; };
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const place = (p, s = 1) => { chip.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%) scale(${s})`; };
+
+  function geometry(){
+    const s = stage.getBoundingClientRect(), p = phone.getBoundingClientRect(), n = note.getBoundingClientRect();
+    const start = { x: p.left - s.left + p.width * .5, y: p.top - s.top + p.height * .6 };
+    const end   = { x: n.left - s.left + n.width * .5, y: n.top - s.top + n.height * .5 };
+    const ctrl  = { x: (start.x + end.x) / 2, y: Math.min(start.y, end.y) - s.height * .42 };
+    trail.setAttribute("viewBox", `0 0 ${s.width} ${s.height}`);
+    return { start, end, ctrl };
+  }
+
+  function dot(p, r){
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("r", r);
+    c.style.transformOrigin = `${p.x}px ${p.y}px`;
+    c.addEventListener("animationend", () => c.remove());
+    trail.appendChild(c);
+  }
+
+  function travel(g, ms){
+    return new Promise(done => {
+      let t0 = null, last = 0;
+      (function frame(now){
+        if (t0 === null) t0 = now;
+        const t = Math.min(1, (now - t0) / ms), p = bez(ease(t), g.start, g.ctrl, g.end);
+        place(p, 1 - .22 * ease(t));
+        if (now - last > 24) { dot(p, 3.2 - 1.6 * t); last = now; }
+        t < 1 ? requestAnimationFrame(frame) : done();
+      })(performance.now());
+    });
+  }
+
+  async function cycle(){
+    await idle();
+    note.classList.remove("show");
+    const g = geometry();
+    place(g.start);
+    pulse.style.left = g.start.x + "px"; pulse.style.top = g.start.y + "px";
+    pulse.style.translate = "-50% -50%";
+
+    await wait(700);
+    chip.classList.add("show");
+    await wait(900);
+
+    pulse.classList.remove("go"); void pulse.offsetWidth; pulse.classList.add("go");
+    await wait(260);
+    await travel(g, 1500);
+
+    chip.classList.remove("show");
+    note.classList.add("show");
+    await wait(4600);
+    note.classList.remove("show");
+    await wait(900);
+  }
+
+  (async () => { while (true) await cycle(); })();
+})();
+</script>
 </body>
 </html>
