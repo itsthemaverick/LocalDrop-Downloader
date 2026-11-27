@@ -1,0 +1,2 @@
+9db5ec797402026cc9cc42717340e1ecd6279820ad58468bba87b1157320a6c3  LocalDrop-0.4.0-windows-portable.zip
+8f1201d95cae7c5b6b838e55159f26d39154c4ae40c6f538bd20d287f0e3b855  LocalDrop-Setup-0.4.0.exe
