@@ -15,29 +15,98 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout LocalDrop source
+        uses: actions/checkout@v4
+        with:
+          repository: itsthemaverick/LocalDrop
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: pip install -r requirements-build.txt
+
+      - name: Ensure Inno Setup is installed
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and -not (Test-Path "C:\Program Files\Inno Setup 7\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build Windows installer, portable zip & checksums
+        run: python build.py
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: |
+            release/LocalDrop-Setup-*.exe
+            release/LocalDrop-*-windows-portable.zip
+            release/SHA256SUMS.txt
+
   deploy:
+    needs: build-windows
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout LocalDrop-Downloader
         uses: actions/checkout@v4
 
-      - name: Assemble release binaries & verify SHA-256
+      - name: Download built Windows binaries
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: downloads
+
+      - name: Stage _site and sync SHA-256 & sizes
         run: |
-          mkdir -p _site
-          shopt -s dotglob
-          for item in *; do
-            case "$item" in
-              .git|.github|_site) continue ;;
-            esac
-            cp -r "$item" _site/
-          done
-          cat _site/downloads/LocalDrop-Setup-0.4.0.exe.part* > _site/downloads/LocalDrop-Setup-0.4.0.exe
-          cat _site/downloads/LocalDrop-0.4.0-windows-portable.zip.part* > _site/downloads/LocalDrop-0.4.0-windows-portable.zip
-          rm -f _site/downloads/*.part*
-          (cd _site/downloads && sha256sum -c SHA256SUMS.txt)
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import shutil
+
+          site = Path("_site")
+          if site.exists():
+              shutil.rmtree(site)
+          site.mkdir()
+
+          for item in Path(".").iterdir():
+              if item.name in {".git", ".github", "_site"}:
+                  continue
+              dst = site / item.name
+              if item.is_dir():
+                  shutil.copytree(item, dst)
+              else:
+                  shutil.copy2(item, dst)
+
+          dl = site / "downloads"
+          sums = (dl / "SHA256SUMS.txt").read_text(encoding="utf-8")
+          setup_sha = ""
+          for line in sums.splitlines():
+              parts = line.split()
+              if len(parts) == 2 and parts[1].startswith("LocalDrop-Setup-"):
+                  setup_sha = parts[0]
+
+          exe_size = (dl / "LocalDrop-Setup-0.4.0.exe").stat().st_size / 1_000_000
+          zip_size = (dl / "LocalDrop-0.4.0-windows-portable.zip").stat().st_size / 1_000_000
+
+          html_path = site / "index.html"
+          html = html_path.read_text(encoding="utf-8")
+          if setup_sha:
+              html = re.sub(r'(<code id="setupSha">)[^<]+(</code>)', rf'\g<1>{setup_sha}\g<2>', html)
+          html = re.sub(r'LocalDrop-Setup-0\.4\.0\.exe \([^)]+\)', f'LocalDrop-Setup-0.4.0.exe ({exe_size:.1f} MB)', html)
+          html = re.sub(r'LocalDrop-0\.4\.0-windows-portable\.zip \([^)]+\)', f'LocalDrop-0.4.0-windows-portable.zip ({zip_size:.1f} MB)', html)
+          html_path.write_text(html, encoding="utf-8")
+          PY
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
